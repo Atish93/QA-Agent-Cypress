@@ -1,0 +1,35 @@
+{
+  "existingUser": {
+    "id": 2,
+    "expectedEmail": "janet.weaver@reqres.in",
+    "expectedFirstName": "Janet",
+    "expectedLastName": "Weaver"
+  },
+  "newUser": {
+    "name": "Morpheus",
+    "job": "leader"
+  },
+  "updatedUser": {
+    "name": "Morpheus",
+    "job": "zion resident"
+  },
+  "patchedUser": {
+    "job": "senior zion resident"
+  },
+  "nonExistentId": 9999,
+  "pagination": {
+    "page1": { "page": 1, "perPage": 6, "total": 12, "totalPages": 2 },
+    "page2": { "page": 2, "perPage": 6, "total": 12, "totalPages": 2 }
+  },
+  "schema": {
+    "type": "object",
+    "required": ["id", "email", "first_name", "last_name", "avatar"],
+    "properties": {
+      "id":         { "type": "integer" },
+      "email":      { "type": "string", "format": "email" },
+      "first_name": { "type": "string" },
+      "last_name":  { "type": "string" },
+      "avatar":     { "type": "string", "format": "uri" }
+    }
+  }
+}

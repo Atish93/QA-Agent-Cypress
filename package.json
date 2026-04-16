@@ -1,0 +1,36 @@
+{
+  "name": "qa-agent-cypress",
+  "version": "1.0.0",
+  "description": "Hybrid Cypress Automation Framework for UI and API testing",
+  "author": "QA Automation Team",
+  "license": "MIT",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:ui": "cypress run --spec 'cypress/e2e/ui/**/*.spec.cy.js'",
+    "cy:run:api": "cypress run --spec 'cypress/e2e/api/**/*.spec.cy.js'",
+    "cy:run:headed": "cypress run --headed",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:firefox": "cypress run --browser firefox",
+    "cy:run:staging": "cypress run --env environment=staging",
+    "cy:run:prod": "cypress run --env environment=production",
+    "cy:report": "node scripts/generateReport.js",
+    "cy:clean": "rm -rf cypress/reports cypress/screenshots cypress/videos",
+    "lint": "eslint cypress/**/*.js --fix",
+    "prettier": "prettier --write 'cypress/**/*.js'"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "cypress": "^13.10.0",
+    "@faker-js/faker": "^8.4.1",
+    "cypress-mochawesome-reporter": "^3.8.2",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.3.0",
+    "mochawesome-report-generator": "^6.2.0",
+    "ajv": "^8.17.1",
+    "dotenv": "^16.4.5",
+    "eslint": "^8.57.0",
+    "eslint-plugin-cypress": "^3.3.0",
+    "prettier": "^3.3.2"
+  }
+}
