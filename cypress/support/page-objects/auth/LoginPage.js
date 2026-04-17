@@ -30,6 +30,16 @@ export class LoginPage extends BasePage {
       onBeforeLoad(win) {
         win.sessionStorage.clear();
         win.localStorage.clear();
+        // Patch window.fetch to drop backtrace.io telemetry synchronously,
+        // before the page script can fire those requests. This is a fallback
+        // for the cy.intercept regex stub in case the intercept races the visit.
+        const _fetch = win.fetch.bind(win);
+        win.fetch = (url, ...args) => {
+          if (url && url.toString().includes('backtrace.io')) {
+            return Promise.resolve(new win.Response('', { status: 200 }));
+          }
+          return _fetch(url, ...args);
+        };
       },
     });
     // Login button visible = React rendered the form = safe to interact.

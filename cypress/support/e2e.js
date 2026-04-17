@@ -31,7 +31,7 @@ after(() => {
 // load event and causes cy.visit() to time out. Intercepting them here returns
 // 200 immediately so the load event fires on time.
 beforeEach(() => {
-  cy.intercept('POST', '**/backtrace.io/**', { statusCode: 200, body: '' }).as(
+  cy.intercept({ method: 'POST', url: /backtrace\.io/ }, { statusCode: 200, body: '' }).as(
     'backtraceStub'
   );
 });

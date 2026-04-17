@@ -31,7 +31,7 @@ module.exports = defineConfig({
   videosFolder: 'cypress/videos',
   trashAssetsBeforeRuns: true,
   retries: {
-    runMode: 2, // retry failed tests twice in CI
+    runMode: 1, // retry failed tests twice in CI
     openMode: 0, // no retries during local development
   },
 
